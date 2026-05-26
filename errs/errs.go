@@ -12,14 +12,11 @@ var ErrSchemaNotSupported = errors.New("schema not supported")
 type ErrTransformFailed string
 
 // Error implements the error interface
-func (e ErrTransformFailed) Error() string { return string(e) }
+func (e ErrTransformFailed) Error() string {
+	_ = "STUB: not implemented"
 
-// IsErrTransformFailed tells if an error is of ErrTransformFailed.
-func IsErrTransformFailed(err error) bool {
-	switch err.(type) {
-	case ErrTransformFailed:
-		return true
-	default:
-		return false
-	}
+	// IsErrTransformFailed tells if an error is of ErrTransformFailed.
+	return ""
 }
+
+func IsErrTransformFailed(err error) bool { _ = "STUB: not implemented"; return false }

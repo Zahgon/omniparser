@@ -24,7 +24,4 @@ type Ctx struct {
 }
 
 // External looks up, and returns an external property value, if exists.
-func (ctx *Ctx) External(name string) (string, bool) {
-	v, found := ctx.ExternalProperties[name]
-	return v, found
-}
+func (ctx *Ctx) External(name string) (string, bool) { _ = "STUB: not implemented"; return "", false }

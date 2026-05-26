@@ -1,9 +1,5 @@
 package csv
 
-import (
-	"github.com/jf-tech/go-corelib/strs"
-)
-
 // Column is a CSV column.
 type Column struct {
 	Name string `json:"name"`
@@ -13,9 +9,7 @@ type Column struct {
 	Alias *string `json:"alias"`
 }
 
-func (c Column) name() string {
-	return strs.StrPtrOrElse(c.Alias, c.Name)
-}
+func (c Column) name() string { _ = "STUB: not implemented"; return "" }
 
 // FileDecl describes CSV specific schema settings for omniparser reader.
 type FileDecl struct {

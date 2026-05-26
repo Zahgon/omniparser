@@ -1,9 +1,5 @@
 package idr
 
-import (
-	"fmt"
-)
-
 // JSONType is the type of JSON-specific Node.
 // Note multiple JSONType can be bit-wise OR'ed together.
 type JSONType uint
@@ -30,76 +26,44 @@ const (
 )
 
 // String converts JSONType to a string.
-func (jt JSONType) String() string {
-	switch jt {
-	case JSONRoot:
-		return "JSONRoot"
-	case JSONObj:
-		return "JSONObj"
-	case JSONArr:
-		return "JSONArr"
-	case JSONProp:
-		return "JSONProp"
-	case JSONValueStr:
-		return "JSONValueStr"
-	case JSONValueNum:
-		return "JSONValueNum"
-	case JSONValueBool:
-		return "JSONValueBool"
-	case JSONValueNull:
-		return "JSONValueNull"
-	default:
-		return fmt.Sprintf("(unknown JSONType: %d)", jt)
-	}
-}
+func (jt JSONType) String() string { _ = "STUB: not implemented"; return "" }
 
 // IsJSON checks if a Node is of JSON.
-func IsJSON(n *Node) bool {
-	_, ok := n.FormatSpecific.(JSONType)
-	return ok
-}
+func IsJSON(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // JSONTypeOf returns the JSONType of a Node.
 // Note if the Node isn't of JSON, this function will panic.
-func JSONTypeOf(n *Node) JSONType {
-	if !IsJSON(n) {
-		panic("node is not JSON")
-	}
-	return n.FormatSpecific.(JSONType)
-}
+func JSONTypeOf(n *Node) JSONType { _ = "STUB: not implemented"; return *new(JSONType) }
 
 // IsJSONRoot checks if a given Node is of JSONRoot type.
-func IsJSONRoot(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONRoot != 0 }
+func IsJSONRoot(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONObj checks if a given Node is of JSONObj type.
-func IsJSONObj(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONObj != 0 }
+func IsJSONObj(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONArr checks if a given Node is of JSONArr type.
-func IsJSONArr(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONArr != 0 }
+func IsJSONArr(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONProp checks if a given Node is of JSONProp type.
-func IsJSONProp(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONProp != 0 }
+func IsJSONProp(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONValueStr checks if a given Node is of JSONValueStr type.
-func IsJSONValueStr(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONValueStr != 0 }
+func IsJSONValueStr(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONValueNum checks if a given Node is of JSONValueNum type.
-func IsJSONValueNum(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONValueNum != 0 }
+func IsJSONValueNum(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONValueBool checks if a given Node is of JSONValueBool type.
-func IsJSONValueBool(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONValueBool != 0 }
+func IsJSONValueBool(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONValueNull checks if a given Node is of JSONValueNull type.
-func IsJSONValueNull(n *Node) bool { return IsJSON(n) && JSONTypeOf(n)&JSONValueNull != 0 }
+func IsJSONValueNull(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // IsJSONValue checks if a given Node is of any JSON value types.
-func IsJSONValue(n *Node) bool {
-	return IsJSONValueStr(n) || IsJSONValueNum(n) || IsJSONValueBool(n) || IsJSONValueNull(n)
-}
+func IsJSONValue(n *Node) bool { _ = "STUB: not implemented"; return false }
 
 // CreateJSONNode creates a JSON Node.
 func CreateJSONNode(ntype NodeType, data string, jtype JSONType) *Node {
-	n := CreateNode(ntype, data)
-	n.FormatSpecific = jtype
-	return n
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -1,11 +1,7 @@
 package csv
 
 import (
-	"fmt"
 	"regexp"
-	"strings"
-
-	"github.com/jf-tech/go-corelib/maths"
 
 	"github.com/jf-tech/omniparser/extensions/omniv21/fileformat/flatfile"
 )
@@ -21,20 +17,15 @@ type ColumnDecl struct {
 }
 
 func (c *ColumnDecl) lineMatch(lineIndex int, line *line, records []string, delim string) bool {
-	if c.LineIndex != nil {
-		return *c.LineIndex == lineIndex+1 // c.LineIndex is 1 based.
-	}
-	if c.linePatternRegexp != nil {
-		return matchLine(c.linePatternRegexp, line, records, delim)
-	}
-	return true
+	_ = "STUB: not implemented"
+	return false
 }
 
+// c.LineIndex is 1 based.
+
 func (c *ColumnDecl) lineToColumnValue(line *line, records []string) string {
-	if *c.Index < 1 || *c.Index > line.recordNum {
-		return ""
-	}
-	return records[line.recordStart+*c.Index-1]
+	_ = "STUB: not implemented"
+	return ""
 }
 
 const (
@@ -65,97 +56,46 @@ type RecordDecl struct {
 	footerRegexp  *regexp.Regexp
 }
 
-func (r *RecordDecl) DeclName() string {
-	return r.Name
-}
+func (r *RecordDecl) DeclName() string { _ = "STUB: not implemented"; return "" }
 
-func (r *RecordDecl) Target() bool {
-	return r.IsTarget
-}
+func (r *RecordDecl) Target() bool { _ = "STUB: not implemented"; return false }
 
-func (r *RecordDecl) Group() bool {
-	return r.Type != nil && *r.Type == typeGroup
-}
+func (r *RecordDecl) Group() bool { _ = "STUB: not implemented"; return false }
 
 // MinOccurs defaults to 0. CSV/delimited input most common scenario is min=0/max=unbounded.
-func (r *RecordDecl) MinOccurs() int {
-	switch r.Min {
-	case nil:
-		return 0
-	default:
-		return *r.Min
-	}
-}
+func (r *RecordDecl) MinOccurs() int { _ = "STUB: not implemented"; return 0 }
 
 // MaxOccurs defaults to unbounded. CSV/delimited input most common scenario is min=0/max=unbounded.
-func (r *RecordDecl) MaxOccurs() int {
-	switch {
-	case r.Max == nil:
-		fallthrough
-	case *r.Max < 0:
-		return maths.MaxIntValue
-	default:
-		return *r.Max
-	}
-}
+func (r *RecordDecl) MaxOccurs() int { _ = "STUB: not implemented"; return 0 }
 
-func (r *RecordDecl) ChildDecls() []flatfile.RecDecl {
-	return r.childRecDecls
-}
+func (r *RecordDecl) ChildDecls() []flatfile.RecDecl { _ = "STUB: not implemented"; return nil }
 
-func (r *RecordDecl) rowsBased() bool {
-	if r.Group() {
-		panic("record_group is neither rows based nor header/footer based")
-	}
-	// for header/footer based record, header must be specified; otherwise, it's rows based.
-	return r.Header == nil
-}
+func (r *RecordDecl) rowsBased() bool { _ = "STUB: not implemented"; return false }
+
+// for header/footer based record, header must be specified; otherwise, it's rows based.
 
 // rows() defaults to 1. csv/delimited most common scenario is rows-based single line record.
-func (r *RecordDecl) rows() int {
-	if !r.rowsBased() {
-		panic(fmt.Sprintf("record '%s' is not rows based", r.fqdn))
-	}
-	if r.Rows == nil {
-		return 1
-	}
-	return *r.Rows
-}
+func (r *RecordDecl) rows() int { _ = "STUB: not implemented"; return 0 }
 
 func (r *RecordDecl) matchHeader(line *line, records []string, delim string) bool {
-	if r.headerRegexp == nil {
-		panic(fmt.Sprintf("record '%s' is not header/footer based", r.fqdn))
-	}
-	return matchLine(r.headerRegexp, line, records, delim)
+	_ = "STUB: not implemented"
+	return false
 }
 
 // Footer is optional. If not specified, it always matches. Thus for a header/footer record,
 // if the footer isn't specified, it effectively becomes a single-row record matched by header,
 // given that after the header matches a line, matchFooter is called on the same line.
 func (r *RecordDecl) matchFooter(line *line, records []string, delim string) bool {
-	if r.footerRegexp == nil {
-		return true
-	}
-	return matchLine(r.footerRegexp, line, records, delim)
+	_ = "STUB: not implemented"
+	return false
 }
 
 func matchLine(re *regexp.Regexp, line *line, records []string, delim string) bool {
-	if line.raw == "" {
-		line.raw = strings.Join(records[line.recordStart:line.recordStart+line.recordNum], delim)
-	}
-	return re.MatchString(line.raw)
+	_ = "STUB: not implemented"
+	return false
 }
 
-func toFlatFileRecDecls(rs []*RecordDecl) []flatfile.RecDecl {
-	if len(rs) == 0 {
-		return nil
-	}
-	ret := make([]flatfile.RecDecl, len(rs))
-	for i, r := range rs {
-		ret[i] = r
-	}
-	return ret
-}
+func toFlatFileRecDecls(rs []*RecordDecl) []flatfile.RecDecl { _ = "STUB: not implemented"; return nil }
 
 // FileDecl describes csv/delimited schema `file_declaration` setting.
 type FileDecl struct {

@@ -3,8 +3,7 @@
 package validation
 
 const (
-    JSONSchemaFixedLength2FileDeclaration =
-`
+	JSONSchemaFixedLength2FileDeclaration = `
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "github.com/jf-tech/omniparser:fixedlength2_file_declaration",

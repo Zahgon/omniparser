@@ -1,11 +1,5 @@
 package transform
 
-import (
-	"encoding/json"
-
-	"github.com/jf-tech/go-corelib/strs"
-)
-
 // kind specifies the types of omni schema's input elements.
 // Note in an actual schema, there is no such a field 'kind'. kind
 // is inferred.
@@ -48,28 +42,12 @@ type CustomFuncDecl struct {
 }
 
 // MarshalJSON is the custom JSON marshaler for CustomFuncDecl.
-func (d CustomFuncDecl) MarshalJSON() ([]byte, error) {
-	type Alias CustomFuncDecl
-	return json.Marshal(&struct {
-		Alias
-		FQDN string `json:"fqdn,omitempty"` // Marshal into JSON for test snapshots.
-	}{
-		Alias: Alias(d),
-		FQDN:  d.fqdn,
-	})
-}
+func (d CustomFuncDecl) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
+
+// Marshal into JSON for test snapshots.
 
 // Note only deep-copy all the public fields, those internal computed fields are not copied.
-func (d *CustomFuncDecl) deepCopy() *CustomFuncDecl {
-	dest := &CustomFuncDecl{}
-	dest.Name = d.Name
-	dest.Args = nil
-	for _, argDecl := range d.Args {
-		dest.Args = append(dest.Args, argDecl.deepCopy())
-	}
-	dest.IgnoreError = d.IgnoreError
-	return dest
-}
+func (d *CustomFuncDecl) deepCopy() *CustomFuncDecl { _ = "STUB: not implemented"; return nil }
 
 // Decl is the type for omni schema's `transform_declarations` declarations.
 type Decl struct {
@@ -107,92 +85,14 @@ type Decl struct {
 }
 
 // MarshalJSON is the custom JSON marshaler for Decl.
-func (d Decl) MarshalJSON() ([]byte, error) {
-	emptyToNil := func(s string) string {
-		return strs.FirstNonBlank(s, "(nil)")
-	}
-	type Alias Decl
-	return json.Marshal(&struct {
-		Alias
-		FQDN string `json:"fqdn,omitempty"`
-		Kind string `json:"kind,omitempty"`
-		// skip hash as it is generated from uuid and would otherwise cause unit test snapshot failures
-		Children []string `json:"children,omitempty"`
-		Parent   string   `json:"parent,omitempty"`
-	}{
-		Alias: Alias(d),
-		FQDN:  emptyToNil(d.fqdn),
-		Kind:  emptyToNil(string(d.kind)),
-		Children: func() []string {
-			var fqdns []string
-			for _, child := range d.children {
-				fqdns = append(fqdns, emptyToNil(child.fqdn))
-			}
-			return fqdns
-		}(),
-		Parent: func() string {
-			if d.parent != nil {
-				return emptyToNil(d.parent.fqdn)
-			}
-			return emptyToNil("")
-		}(),
-	})
-}
+func (d Decl) MarshalJSON() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func (d *Decl) resolveKind() {
-	switch {
-	case d.Const != nil:
-		d.kind = kindConst
-	case d.External != nil:
-		d.kind = kindExternal
-	case d.CustomFunc != nil:
-		d.kind = kindCustomFunc
-	case d.CustomParse != nil:
-		d.kind = kindCustomParse
-	case d.Object != nil:
-		d.kind = kindObject
-	case d.Array != nil:
-		d.kind = kindArray
-	case d.Template != nil:
-		d.kind = kindTemplate
-	default:
-		d.kind = kindField
-	}
-}
+// skip hash as it is generated from uuid and would otherwise cause unit test snapshot failures
 
-func (d *Decl) isXPathSet() bool {
-	return d.XPath != nil || d.XPathDynamic != nil
-}
+func (d *Decl) resolveKind() { _ = "STUB: not implemented"; return }
+
+func (d *Decl) isXPathSet() bool { _ = "STUB: not implemented"; return false }
 
 // Note only deep-copy all the public fields, those internal computed fields MUST not be copied:
 // see explanation in validate.go's computeDeclHash().
-func (d *Decl) deepCopy() *Decl {
-	dest := &Decl{}
-	dest.Const = strs.CopyStrPtr(d.Const)
-	dest.External = strs.CopyStrPtr(d.External)
-	dest.XPath = strs.CopyStrPtr(d.XPath)
-	if d.XPathDynamic != nil {
-		dest.XPathDynamic = d.XPathDynamic.deepCopy()
-	}
-	if d.CustomFunc != nil {
-		dest.CustomFunc = d.CustomFunc.deepCopy()
-	}
-	dest.CustomParse = strs.CopyStrPtr(d.CustomParse)
-	dest.Template = strs.CopyStrPtr(d.Template)
-	if len(d.Object) > 0 {
-		dest.Object = map[string]*Decl{}
-		for childName, childDecl := range d.Object {
-			dest.Object[childName] = childDecl.deepCopy()
-		}
-	}
-	for _, childDecl := range d.Array {
-		dest.Array = append(dest.Array, childDecl.deepCopy())
-	}
-	if d.ResultType != nil {
-		rt := *d.ResultType
-		dest.ResultType = &rt
-	}
-	dest.NoTrim = d.NoTrim
-	dest.KeepEmptyOrNull = d.KeepEmptyOrNull
-	return dest
-}
+func (d *Decl) deepCopy() *Decl { _ = "STUB: not implemented"; return nil }

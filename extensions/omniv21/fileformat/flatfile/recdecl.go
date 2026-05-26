@@ -33,9 +33,9 @@ type rootDecl struct {
 	children []RecDecl
 }
 
-func (d rootDecl) DeclName() string      { return rootName }
-func (d rootDecl) Target() bool          { return false }
-func (d rootDecl) Group() bool           { return true }
-func (d rootDecl) MinOccurs() int        { return 1 }
-func (d rootDecl) MaxOccurs() int        { return 1 }
-func (d rootDecl) ChildDecls() []RecDecl { return d.children }
+func (d rootDecl) DeclName() string      { _ = "STUB: not implemented"; return "" }
+func (d rootDecl) Target() bool          { _ = "STUB: not implemented"; return false }
+func (d rootDecl) Group() bool           { _ = "STUB: not implemented"; return false }
+func (d rootDecl) MinOccurs() int        { _ = "STUB: not implemented"; return 0 }
+func (d rootDecl) MaxOccurs() int        { _ = "STUB: not implemented"; return 0 }
+func (d rootDecl) ChildDecls() []RecDecl { _ = "STUB: not implemented"; return nil }

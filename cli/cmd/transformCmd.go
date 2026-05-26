@@ -3,17 +3,8 @@ package cmd
 import (
 	"fmt"
 	"io"
-	"os"
-	"path/filepath"
-	"strings"
 
-	"github.com/jf-tech/go-corelib/ios"
-	"github.com/jf-tech/go-corelib/jsons"
-	"github.com/jf-tech/go-corelib/strs"
 	"github.com/spf13/cobra"
-
-	"github.com/jf-tech/omniparser"
-	"github.com/jf-tech/omniparser/transformctx"
 )
 
 var (
@@ -45,94 +36,10 @@ func init() {
 }
 
 func openFile(label string, filepath string) (io.ReadCloser, error) {
-	if !ios.FileExists(schema) {
-		return nil, fmt.Errorf("%s file '%s' does not exist", label, filepath)
-	}
-	return os.Open(filepath)
+	_ = "STUB: not implemented"
+	return *new(io.ReadCloser), nil
 }
 
-func doTransform() error {
-	schemaName := filepath.Base(schema)
-	schemaReadCloser, err := openFile("schema", schema)
-	if err != nil {
-		return err
-	}
-	defer schemaReadCloser.Close()
+func doTransform() error { _ = "STUB: not implemented"; return nil }
 
-	inputReadCloser := io.ReadCloser(nil)
-	inputName := ""
-	if strs.IsStrNonBlank(input) {
-		inputName = filepath.Base(input)
-		inputReadCloser, err = openFile("input", input)
-		if err != nil {
-			return err
-		}
-		defer inputReadCloser.Close()
-	} else {
-		inputName = "(stdin)"
-		inputReadCloser = os.Stdin
-		// Note we don't defer Close() on this since os/golang runtime owns it.
-	}
-
-	schema, err := omniparser.NewSchema(schemaName, schemaReadCloser)
-	if err != nil {
-		return err
-	}
-
-	transform, err := schema.NewTransform(inputName, inputReadCloser, &transformctx.Ctx{})
-	if err != nil {
-		return err
-	}
-
-	doOne := func() (string, error) {
-		b, err := transform.Read()
-		if err != nil {
-			return "", err
-		}
-
-		s := string(b)
-		if stream {
-			return s, nil
-		}
-
-		return strings.Join(
-			strs.NoErrMapSlice(
-				strings.Split(jsons.BPJ(s), "\n"),
-				func(s string) string { return "\t" + s }),
-			"\n"), nil
-	}
-
-	record, err := doOne()
-	if err == io.EOF {
-		if !stream {
-			fmt.Println("[]")
-		}
-		return nil
-	}
-	if err != nil {
-		return err
-	}
-
-	lparen := "[\n%s"
-	delim := ",\n%s"
-	rparen := "\n]"
-	if stream {
-		lparen = "%s"
-		delim = "\n%s"
-		rparen = ""
-	}
-
-	fmt.Printf(lparen, record)
-	for {
-		record, err = doOne()
-		if err == io.EOF {
-			break
-		}
-		if err != nil {
-			return err
-		}
-		fmt.Printf(delim, record)
-	}
-	fmt.Println(rparen)
-	return nil
-}
+// Note we don't defer Close() on this since os/golang runtime owns it.

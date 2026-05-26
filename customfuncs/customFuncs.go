@@ -1,10 +1,6 @@
 package customfuncs
 
 import (
-	"strings"
-
-	"github.com/google/uuid"
-
 	"github.com/jf-tech/omniparser/transformctx"
 )
 
@@ -16,15 +12,7 @@ type CustomFuncType = interface{}
 type CustomFuncs = map[string]CustomFuncType
 
 // Merge merges multiple custom func maps into one.
-func Merge(funcs ...CustomFuncs) CustomFuncs {
-	merged := make(CustomFuncs)
-	for _, fs := range funcs {
-		for name, f := range fs {
-			merged[name] = f
-		}
-	}
-	return merged
-}
+func Merge(funcs ...CustomFuncs) CustomFuncs { _ = "STUB: not implemented"; return *new(CustomFuncs) }
 
 // CommonCustomFuncs contains the most basic and frequently-used custom functions that are suitable
 // for all versions of schemas.
@@ -46,34 +34,30 @@ var CommonCustomFuncs = map[string]CustomFuncType{
 // all of them are empty, then an empty string is returned. Note: a blank string (with only whitespaces)
 // is not considered as empty.
 func Coalesce(_ *transformctx.Ctx, strs ...string) (string, error) {
-	for _, str := range strs {
-		if str != "" {
-			return str, nil
-		}
-	}
+	_ = "STUB: not implemented"
 	return "", nil
 }
 
 // Concat concatenates a number of strings together. If no strings specified, "" is returned.
 func Concat(_ *transformctx.Ctx, strs ...string) (string, error) {
-	var w strings.Builder
-	for _, s := range strs {
-		w.WriteString(s)
-	}
-	return w.String(), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // Lower lowers the case of an input string.
 func Lower(_ *transformctx.Ctx, s string) (string, error) {
-	return strings.ToLower(s), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // Upper uppers the case of an input string.
 func Upper(_ *transformctx.Ctx, s string) (string, error) {
-	return strings.ToUpper(s), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }
 
 // UUIDv3 uses MD5 to produce a consistent/stable UUID for an input string.
 func UUIDv3(_ *transformctx.Ctx, s string) (string, error) {
-	return uuid.NewMD5(uuid.Nil, []byte(s)).String(), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }

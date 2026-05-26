@@ -1,11 +1,7 @@
 package fixedlength
 
 import (
-	"fmt"
 	"regexp"
-	"unicode/utf8"
-
-	"github.com/jf-tech/go-corelib/maths"
 
 	"github.com/jf-tech/omniparser/extensions/omniv21/fileformat/flatfile"
 )
@@ -22,37 +18,24 @@ type ColumnDecl struct {
 }
 
 func (c *ColumnDecl) lineMatch(lineIndex int, line []byte) bool {
-	if c.LineIndex != nil {
-		return *c.LineIndex == lineIndex+1 // c.LineIndex is 1 based.
-	}
-	if c.linePatternRegexp != nil {
-		return c.linePatternRegexp.Match(line)
-	}
-	return true
+	_ = "STUB: not implemented"
+	return false
 }
 
+// c.LineIndex is 1 based.
+
 func (c *ColumnDecl) lineToColumnValue(line []byte) string {
+	_ = "STUB: not implemented"
 	// StartPos is 1-based and its value >= 1 guaranteed by json schema validation done earlier.
-	start := c.StartPos - 1
-	// First chop off the prefix prior to c.StartPos
-	for start > 0 && len(line) > 0 {
-		_, adv := utf8.DecodeRune(line)
-		line = line[adv:]
-		start--
-	}
-	// Then from that position, count c.Length runes and that's the string value we need.
-	// Note if c.Length is longer than what's left in the line, we'll simply take all of
-	// the remaining line (and no error here, since we haven't yet seen a useful case where
-	// we need to be excessively strict.)
-	lenCount := c.Length
-	i := 0
-	for lenCount > 0 && i < len(line) {
-		_, adv := utf8.DecodeRune(line[i:])
-		i += adv
-		lenCount--
-	}
-	return string(line[:i])
+	return ""
 }
+
+// First chop off the prefix prior to c.StartPos
+
+// Then from that position, count c.Length runes and that's the string value we need.
+// Note if c.Length is longer than what's left in the line, we'll simply take all of
+// the remaining line (and no error here, since we haven't yet seen a useful case where
+// we need to be excessively strict.)
 
 const (
 	typeEnvelope = "envelope"
@@ -82,89 +65,37 @@ type EnvelopeDecl struct {
 	footerRegexp  *regexp.Regexp
 }
 
-func (e *EnvelopeDecl) DeclName() string {
-	return e.Name
-}
+func (e *EnvelopeDecl) DeclName() string { _ = "STUB: not implemented"; return "" }
 
-func (e *EnvelopeDecl) Target() bool {
-	return e.IsTarget
-}
+func (e *EnvelopeDecl) Target() bool { _ = "STUB: not implemented"; return false }
 
-func (e *EnvelopeDecl) Group() bool {
-	return e.Type != nil && *e.Type == typeGroup
-}
+func (e *EnvelopeDecl) Group() bool { _ = "STUB: not implemented"; return false }
 
 // MinOccurs defaults to 0. Fixed-length input most common scenario is min=0/max=unbounded.
-func (e *EnvelopeDecl) MinOccurs() int {
-	switch e.Min {
-	case nil:
-		return 0
-	default:
-		return *e.Min
-	}
-}
+func (e *EnvelopeDecl) MinOccurs() int { _ = "STUB: not implemented"; return 0 }
 
 // MaxOccurs defaults to unbounded. Fixed-length input most common scenario is min=0/max=unbounded.
-func (e *EnvelopeDecl) MaxOccurs() int {
-	switch {
-	case e.Max == nil:
-		fallthrough
-	case *e.Max < 0:
-		return maths.MaxIntValue
-	default:
-		return *e.Max
-	}
-}
+func (e *EnvelopeDecl) MaxOccurs() int { _ = "STUB: not implemented"; return 0 }
 
-func (e *EnvelopeDecl) ChildDecls() []flatfile.RecDecl {
-	return e.childRecDecls
-}
+func (e *EnvelopeDecl) ChildDecls() []flatfile.RecDecl { _ = "STUB: not implemented"; return nil }
 
-func (e *EnvelopeDecl) rowsBased() bool {
-	if e.Group() {
-		panic("envelope_group is neither rows based nor header/footer based")
-	}
-	// for header/footer based envelope, header must be specified; otherwise, it's rows based.
-	return e.Header == nil
-}
+func (e *EnvelopeDecl) rowsBased() bool { _ = "STUB: not implemented"; return false }
+
+// for header/footer based envelope, header must be specified; otherwise, it's rows based.
 
 // rows() defaults to 1. Fixed-length input most common scenario is rows-based single line envelope.
-func (e *EnvelopeDecl) rows() int {
-	if !e.rowsBased() {
-		panic(fmt.Sprintf("envelope '%s' is not rows based", e.fqdn))
-	}
-	if e.Rows == nil {
-		return 1
-	}
-	return *e.Rows
-}
+func (e *EnvelopeDecl) rows() int { _ = "STUB: not implemented"; return 0 }
 
-func (e *EnvelopeDecl) matchHeader(line []byte) bool {
-	if e.headerRegexp == nil {
-		panic(fmt.Sprintf("envelope '%s' is not header/footer based", e.fqdn))
-	}
-	return e.headerRegexp.Match(line)
-}
+func (e *EnvelopeDecl) matchHeader(line []byte) bool { _ = "STUB: not implemented"; return false }
 
 // Footer is optional. If not specified, it always matches. Thus for a header/footer envelope,
 // if the footer isn't specified, it effectively becomes a single-row envelope matched by header,
 // given that after the header matches a line, matchFooter is called on the same line.
-func (e *EnvelopeDecl) matchFooter(line []byte) bool {
-	if e.footerRegexp == nil {
-		return true
-	}
-	return e.footerRegexp.Match(line)
-}
+func (e *EnvelopeDecl) matchFooter(line []byte) bool { _ = "STUB: not implemented"; return false }
 
 func toFlatFileRecDecls(es []*EnvelopeDecl) []flatfile.RecDecl {
-	if len(es) == 0 {
-		return nil
-	}
-	ret := make([]flatfile.RecDecl, len(es))
-	for i, d := range es {
-		ret[i] = d
-	}
-	return ret
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // FileDecl describes fixed-length schema `file_declaration` setting.

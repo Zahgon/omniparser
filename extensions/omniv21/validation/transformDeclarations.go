@@ -3,8 +3,7 @@
 package validation
 
 const (
-    JSONSchemaTransformDeclarations =
-`
+	JSONSchemaTransformDeclarations = `
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "github.com/jf-tech/omniparser:transform_declarations",

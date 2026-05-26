@@ -16,5 +16,6 @@ var OmniV21CustomFuncs = map[string]customfuncs.CustomFuncType{
 
 // CopyFunc copies the current contextual idr.Node and returns it as a JSON marshaling friendly interface{}.
 func CopyFunc(_ *transformctx.Ctx, n *idr.Node) (interface{}, error) {
-	return idr.J2NodeToInterface(n, true), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

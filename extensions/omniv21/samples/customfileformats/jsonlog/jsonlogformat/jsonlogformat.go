@@ -1,13 +1,8 @@
 package jsonlogformat
 
 import (
-	"fmt"
 	"io"
 
-	"github.com/jf-tech/go-corelib/caches"
-	"github.com/jf-tech/go-corelib/strs"
-
-	"github.com/jf-tech/omniparser/errs"
 	"github.com/jf-tech/omniparser/extensions/omniv21/fileformat"
 	"github.com/jf-tech/omniparser/extensions/omniv21/transform"
 	"github.com/jf-tech/omniparser/header"
@@ -24,26 +19,14 @@ type jsonLogFileFormat struct {
 
 // NewJSONLogFileFormat creates a new FileFormat for this special/sample jsonlog.
 func NewJSONLogFileFormat(schemaName string) fileformat.FileFormat {
-	return &jsonLogFileFormat{schemaName: schemaName}
+	_ = "STUB: not implemented"
+	return *new(fileformat.FileFormat)
 }
 
 func (p *jsonLogFileFormat) ValidateSchema(
 	format string, _ []byte, finalOutputDecl *transform.Decl) (interface{}, error) {
-	if format != FileFormatJSONLog {
-		return nil, errs.ErrSchemaNotSupported
-	}
-	if finalOutputDecl == nil {
-		return nil, p.FmtErr("'FINAL_OUTPUT' decl is nil")
-	}
-	if !strs.IsStrPtrNonBlank(finalOutputDecl.XPath) {
-		return nil, p.FmtErr("'FINAL_OUTPUT' must have 'xpath' specified")
-	}
-	_, err := caches.GetXPathExpr(*finalOutputDecl.XPath)
-	if err != nil {
-		return nil, p.FmtErr("'xpath' on 'FINAL_OUTPUT' (value: '%s') is invalid, err: %s",
-			*finalOutputDecl.XPath, err.Error())
-	}
-	return *finalOutputDecl.XPath, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (p *jsonLogFileFormat) CreateFormatReader(
@@ -51,9 +34,11 @@ func (p *jsonLogFileFormat) CreateFormatReader(
 	name string,
 	r io.Reader,
 	runtime interface{}) (fileformat.FormatReader, error) {
-	return NewReader(name, r, runtime.(string))
+	_ = "STUB: not implemented"
+	return *new(fileformat.FormatReader), nil
 }
 
 func (p *jsonLogFileFormat) FmtErr(format string, args ...interface{}) error {
-	return fmt.Errorf("schema '%s': %s", p.schemaName, fmt.Sprintf(format, args...))
+	_ = "STUB: not implemented"
+	return nil
 }

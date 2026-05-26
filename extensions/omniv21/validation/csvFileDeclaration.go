@@ -3,8 +3,7 @@
 package validation
 
 const (
-    JSONSchemaCSVFileDeclaration =
-`
+	JSONSchemaCSVFileDeclaration = `
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "github.com/jf-tech/omniparser:csv_file_declaration",

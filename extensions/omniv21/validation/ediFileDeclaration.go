@@ -3,8 +3,7 @@
 package validation
 
 const (
-    JSONSchemaEDIFileDeclaration =
-`
+	JSONSchemaEDIFileDeclaration = `
 {
     "$schema": "http://json-schema.org/draft-07/schema#",
     "$id": "github.com/jf-tech/omniparser:edi_file_declaration",

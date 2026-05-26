@@ -1,12 +1,5 @@
 package fixedlength
 
-import (
-	"fmt"
-	"unicode/utf8"
-
-	"github.com/jf-tech/go-corelib/caches"
-)
-
 // ByHeaderFooterDecl contains the header and footer regexp patterns for a `by_header_footer` envelope.
 type ByHeaderFooterDecl struct {
 	Header string `json:"header"`
@@ -21,34 +14,19 @@ type ColumnDecl struct {
 	LinePattern *string `json:"line_pattern"`
 }
 
-func (c *ColumnDecl) lineMatch(line []byte) bool {
-	if c.LinePattern == nil {
-		return true
-	}
-	// validated in validation code.
-	r, _ := caches.GetRegex(*c.LinePattern)
-	return r.Match(line)
-}
+func (c *ColumnDecl) lineMatch(line []byte) bool { _ = "STUB: not implemented"; return false }
+
+// validated in validation code.
 
 func (c *ColumnDecl) lineToColumnValue(line []byte) string {
+	_ = "STUB: not implemented"
 	// StartPos is 1-based and its value >= 1 guaranteed by json schema validation done earlier.
-	start := c.StartPos - 1
-	// First chop off the prefix prior to c.StartPos
-	for start > 0 && len(line) > 0 {
-		_, adv := utf8.DecodeRune(line)
-		line = line[adv:]
-		start--
-	}
-	// Then from that position, count c.Length runes and that's the string value we need.
-	lenCount := c.Length
-	i := 0
-	for lenCount > 0 && i < len(line) {
-		_, adv := utf8.DecodeRune(line[i:])
-		i += adv
-		lenCount--
-	}
-	return string(line[:i])
+	return ""
 }
+
+// First chop off the prefix prior to c.StartPos
+
+// Then from that position, count c.Length runes and that's the string value we need.
 
 // EnvelopeDecl describes fixed-length envelope settings for omniparser reader.
 type EnvelopeDecl struct {
@@ -59,15 +37,7 @@ type EnvelopeDecl struct {
 	Columns        []*ColumnDecl       `json:"columns"`
 }
 
-func (e *EnvelopeDecl) byRows() int {
-	if e.ByHeaderFooter != nil {
-		panic(fmt.Sprintf("envelope '%s' type is not 'by_rows'", *e.Name))
-	}
-	if e.ByRows == nil {
-		return 1
-	}
-	return *e.ByRows
-}
+func (e *EnvelopeDecl) byRows() int { _ = "STUB: not implemented"; return 0 }
 
 // FileDecl describes fixed-length specific schema settings for omniparser reader.
 type FileDecl struct {
@@ -82,8 +52,6 @@ const (
 )
 
 func (f *FileDecl) envelopeType() envelopeType {
-	if f.Envelopes[0].ByHeaderFooter != nil {
-		return envelopeTypeByHeaderFooter
-	}
-	return envelopeTypeByRows
+	_ = "STUB: not implemented"
+	return *new(envelopeType)
 }

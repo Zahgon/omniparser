@@ -3,7 +3,6 @@ package header
 import (
 	"io"
 
-	"github.com/jf-tech/go-corelib/strs"
 	"golang.org/x/text/encoding/charmap"
 )
 
@@ -36,11 +35,8 @@ var supportedEncodingMappings = map[string]encodingMappingFunc{
 // WrapEncoding returns an io.Reader that ensures the encoding scheme matches what's specified
 // in 'parser_settings.encoding' setting.
 func (p ParserSettings) WrapEncoding(input io.Reader) io.Reader {
-	f, found := supportedEncodingMappings[strs.StrPtrOrElse(p.Encoding, encodingUTF8)]
-	if !found {
-		f = supportedEncodingMappings[encodingUTF8]
-	}
-	return f(input)
+	_ = "STUB: not implemented"
+	return *new(io.Reader)
 }
 
 // Header contains the common ParserSettings for all schemas.
